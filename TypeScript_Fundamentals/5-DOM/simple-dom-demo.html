@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple DOM Demo - Core Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        
+        button {
+            background: #007acc;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background: #005a9e;
+        }
+        
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            margin: 10px 0;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .item {
+            padding: 10px;
+            margin: 5px 0;
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        
+        .highlight {
+            background-color: #f1c40f !important;
+            font-weight: bold;
+        }
+        
+        #dynamic-list {
+            min-height: 50px;
+            border: 2px dashed #bdc3c7;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple DOM Demo</h1>
+    <p>This demo covers the 5 core DOM operations. Open Developer Tools (F12) to see what's happening!</p>
+
+    <!-- 1. SELECTING ELEMENTS -->
+    <div class="container">
+        <h2>1. Selecting Elements</h2>
+        <p id="demo-text">Original text content</p>
+        <p class="demo-class">Text with class</p>
+        <button onclick="selectAndShow()">Select & Show Elements</button>
+    </div>
+
+    <!-- 2. MANIPULATING CONTENT -->
+    <div class="container">
+        <h2>2. Manipulating Content</h2>
+        <p id="content-demo">This content will change</p>
+        <input type="text" id="new-content" placeholder="Enter new content...">
+        <button onclick="changeContent()">Change Content</button>
+        <button onclick="addHTML()">Add HTML Content</button>
+    </div>
+
+    <!-- 3. MANIPULATING STYLES -->
+    <div class="container">
+        <h2>3. Manipulating Styles</h2>
+        <div id="style-box" class="box"></div>
+        <button onclick="changeColor()">Change Color</button>
+        <button onclick="changeSize()">Change Size</button>
+        <button onclick="addHighlight()">Toggle Highlight Class</button>
+        <button onclick="resetStyles()">Reset</button>
+    </div>
+
+    <!-- 4. CREATING AND ADDING ELEMENTS -->
+    <div class="container">
+        <h2>4. Creating & Adding Elements</h2>
+        <input type="text" id="item-input" placeholder="Enter item text...">
+        <button onclick="addItem()">Add New Item</button>
+        <button onclick="removeLastItem()">Remove Last Item</button>
+        <div id="dynamic-list">
+            <p>Items will appear here...</p>
+        </div>
+    </div>
+
+    <!-- 5. EVENT HANDLING -->
+    <div class="container">
+        <h2>5. Event Handling</h2>
+        <button id="click-btn">Click Me!</button>
+        <button id="hover-btn">Hover Over Me!</button>
+        <input type="text" id="type-input" placeholder="Type something...">
+        <p id="event-display">Events will be shown here</p>
+    </div>
+
+    <script>
+        console.log("🚀 Simple DOM Demo Started!");
+        
+        // ==============================================
+        // 1. SELECTING ELEMENTS
+        // ==============================================
+        function selectAndShow() {
+            console.log("\n📋 SELECTING ELEMENTS:");
+            
+            // Different ways to select elements
+            const byId = document.getElementById('demo-text');
+            console.log("Selected by ID:", byId.textContent);
+            
+            const byClass = document.getElementsByClassName('demo-class')[0];
+            console.log("Selected by class:", byClass.textContent);
+            
+            const byQuerySelector = document.querySelector('#demo-text');
+            console.log("Selected by querySelector:", byQuerySelector.textContent);
+            
+            const allButtons = document.querySelectorAll('button');
+            console.log("Total buttons found:", allButtons.length);
+            
+            // Visual feedback
+            byId.style.border = "2px solid red";
+            setTimeout(() => byId.style.border = "none", 2000);
+        }
+
+        // ==============================================
+        // 2. MANIPULATING CONTENT
+        // ==============================================
+        function changeContent() {
+            console.log("\n✏️ CHANGING CONTENT:");
+            
+            const element = document.getElementById('content-demo');
+            const input = document.getElementById('new-content');
+            const newText = input.value.trim();
+            
+            if (newText) {
+                // Change text content
+                element.textContent = newText;
+                console.log("Changed content to:", newText);
+                input.value = ''; // Clear input
+            } else {
+                element.textContent = "Please enter some text first!";
+                console.log("No text provided");
+            }
+        }
+        
+        function addHTML() {
+            console.log("\n🏷️ ADDING HTML:");
+            
+            const element = document.getElementById('content-demo');
+            const htmlContent = '<strong>Bold text</strong> and <em>italic text</em> added via innerHTML!';
+            
+            // Change HTML content
+            element.innerHTML = htmlContent;
+            console.log("Added HTML content");
+        }
+
+        // ==============================================
+        // 3. MANIPULATING STYLES
+        // ==============================================
+        function changeColor() {
+            console.log("\n🎨 CHANGING STYLES:");
+            
+            const box = document.getElementById('style-box');
+            const colors = ['#e74c3c', '#f39c12', '#27ae60', '#9b59b6', '#e67e22'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Direct style manipulation
+            box.style.backgroundColor = randomColor;
+            console.log("Changed color to:", randomColor);
+        }
+        
+        function changeSize() {
+            const box = document.getElementById('style-box');
+            const currentWidth = parseInt(box.style.width) || 100;
+            const newSize = currentWidth === 100 ? 150 : 100;
+            
+            // Multiple style changes
+            box.style.width = newSize + 'px';
+            box.style.height = newSize + 'px';
+            box.style.borderRadius = (newSize / 10) + 'px';
+            
+            console.log("Changed size to:", newSize + "px");
+        }
+        
+        function addHighlight() {
+            const box = document.getElementById('style-box');
+            
+            // Class manipulation
+            box.classList.toggle('highlight');
+            
+            const hasHighlight = box.classList.contains('highlight');
+            console.log("Highlight class:", hasHighlight ? "ADDED" : "REMOVED");
+        }
+        
+        function resetStyles() {
+            const box = document.getElementById('style-box');
+            
+            // Reset all styles
+            box.style.backgroundColor = '#3498db';
+            box.style.width = '100px';
+            box.style.height = '100px';
+            box.style.borderRadius = '4px';
+            box.classList.remove('highlight');
+            
+            console.log("Styles reset to default");
+        }
+
+        // ==============================================
+        // 4. CREATING AND ADDING ELEMENTS
+        // ==============================================
+        let itemCounter = 0;
+        
+        function addItem() {
+            console.log("\n➕ CREATING ELEMENTS:");
+            
+            const input = document.getElementById('item-input');
+            const container = document.getElementById('dynamic-list');
+            const text = input.value.trim();
+            
+            if (!text) {
+                alert('Please enter some text!');
+                return;
+            }
+            
+            itemCounter++;
+            
+            // Create new element
+            const newItem = document.createElement('div');
+            newItem.className = 'item';
+            newItem.innerHTML = `
+                <strong>Item ${itemCounter}:</strong> ${text}
+                <small style="float: right; color: #7f8c8d;">
+                    ${new Date().toLocaleTimeString()}
+                </small>
+            `;
+            
+            // Add to DOM
+            container.appendChild(newItem);
+            
+            // Clear input
+            input.value = '';
+            
+            console.log("Created and added item:", text);
+        }
+        
+        function removeLastItem() {
+            const container = document.getElementById('dynamic-list');
+            const items = container.querySelectorAll('.item');
+            
+            if (items.length > 0) {
+                // Remove last element
+                const lastItem = items[items.length - 1];
+                container.removeChild(lastItem);
+                console.log("Removed last item");
+            } else {
+                console.log("No items to remove");
+            }
+        }
+
+        // ==============================================
+        // 5. EVENT HANDLING
+        // ==============================================
+        function setupEventHandlers() {
+            console.log("\n🎯 SETTING UP EVENT HANDLERS:");
+            
+            const clickBtn = document.getElementById('click-btn');
+            const hoverBtn = document.getElementById('hover-btn');
+            const typeInput = document.getElementById('type-input');
+            const display = document.getElementById('event-display');
+            
+            // Click event
+            clickBtn.addEventListener('click', function() {
+                display.innerHTML = '<span style="color: green;">✅ Button was clicked!</span>';
+                console.log("Click event triggered");
+            });
+            
+            // Mouse events
+            hoverBtn.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#27ae60';
+                display.innerHTML = '<span style="color: blue;">🖱️ Mouse entered button!</span>';
+                console.log("Mouse enter event");
+            });
+            
+            hoverBtn.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '#007acc';
+                display.innerHTML = '<span style="color: orange;">🖱️ Mouse left button!</span>';
+                console.log("Mouse leave event");
+            });
+            
+            // Input event
+            typeInput.addEventListener('input', function() {
+                const value = this.value;
+                display.innerHTML = `<span style="color: purple;">⌨️ You typed: "${value}"</span>`;
+                console.log("Input event - current value:", value);
+            });
+            
+            // Enter key event
+            typeInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    display.innerHTML = '<span style="color: red;">🔥 Enter key pressed!</span>';
+                    console.log("Enter key pressed");
+                }
+            });
+            
+            console.log("All event handlers set up!");
+        }
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("🎉 DOM fully loaded!");
+            setupEventHandlers();
+            
+            // Add enter key support for inputs
+            document.getElementById('new-content').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') changeContent();
+            });
+            
+            document.getElementById('item-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addItem();
+            });
+        });
+        
+        console.log("📖 DOM Demo Script Loaded - Try the buttons above!");
+    </script>
+</body>
+</html>

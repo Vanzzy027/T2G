@@ -1,0 +1,21 @@
+{
+    "name": "typescript-dom-movie-to-watch",
+    "version": "1.0.0",
+    "description": "movie-to-watch DOM manipulation demo using TypeScript",
+    "main": "dist/index.js",
+    "scripts": {
+        "dev": "tsc --watch",
+        "build": "tsc "
+    },
+    "keywords": [
+        "typescript",
+        "dom",
+        "demo",
+        "web"
+    ],
+    "author": "Denis",
+    "license": "MIT",
+    "devDependencies": {
+        "typescript": "^5.0.0"
+    }
+}

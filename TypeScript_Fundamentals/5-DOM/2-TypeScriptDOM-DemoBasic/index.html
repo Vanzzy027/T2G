@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript DOM Demo Basics</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .demo-section {
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+
+        button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 8px 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 10px;
+            margin: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .shape-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            margin: 15px auto;
+            border-radius: 8px;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .task-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 1px solid #ecf0f1;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .task-item.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+            background: #ecf0f1;
+        }
+
+        .delete-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            padding: 8px 12px;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        #dynamic-content {
+            min-height: 80px;
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #f1c40f, #f39c12) !important;
+            color: #2c3e50 !important;
+            font-weight: bold;
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .info-display {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 TypeScript DOM Demo Basics</h1>
+        <p class="subtitle">Demonstrating DOM manipulation with TypeScript type safety</p>
+
+        <!-- Basic Element Selection & Manipulation -->
+        <div class="demo-section">
+            <h2>1. Element Selection & Content Manipulation</h2>
+            <p id="demo-text">Original text content</p>
+            <input type="text" id="text-input" placeholder="Enter new text...">
+            <button onclick="selectAndShowElements()">Show Selected Elements</button>
+            <button onclick="changeText()">Change Text</button>
+            <button onclick="addHtmlContent()">Add HTML Content</button>
+        </div>
+
+        <!-- Style Manipulation -->
+        <div class="demo-section">
+            <h2>2. Style Manipulation</h2>
+            <div id="shape-box" class="shape-box">Box</div>
+            <button onclick="changeColor()">Change Color</button>
+            <button onclick="changeSize()">Change Size</button>
+            <button onclick="toggleHighlight()">Toggle Highlight</button>
+            <button onclick="resetBox()">Reset</button>
+        </div>
+
+        <!-- Dynamic Element Creation -->
+        <div class="demo-section">
+            <h2>3. Dynamic Element Creation</h2>
+            <input type="text" id="task-input" placeholder="Enter a task...">
+            <button onclick="addTask()">Add Task</button>
+            <button onclick="clearAllTasks()">Clear All</button>
+            <div id="dynamic-content">
+                <p>Tasks will appear here...</p>
+            </div>
+        </div>
+
+        <!-- Event Handling -->
+        <div class="demo-section">
+            <h2>4. Event Handling</h2>
+            <button onclick="handleClick()">Click Me! (Count: <span id="click-count">0</span>)</button>
+            <input type="text" id="live-input" placeholder="Type here for live updates...">
+            <p id="live-display">Live input will appear here...</p>
+        </div>
+
+        <!-- Form Handling -->
+        <div class="demo-section">
+            <h2>5. Form Handling with TypeScript</h2>
+            <form id="user-form">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="number" name="age" placeholder="Age" min="1" max="120" required>
+                <button type="submit">Create User Card</button>
+            </form>
+            <div id="user-cards"></div>
+        </div>
+
+        <!-- TypeScript Features Demo -->
+        <div class="demo-section">
+            <h2>6. TypeScript Features</h2>
+            <button onclick="showTypeInfo()">Show Type Information</button>
+            <button onclick="demonstrateNullSafety()">Demonstrate Null Safety</button>
+            <div id="info-display" class="info-display" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Load the compiled TypeScript -->
+    <script src="dist/index.js"></script>
+</body>
+</html>

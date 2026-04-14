@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Demo - Interactive Examples</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .demo-section {
+            background: #f4f4f4;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #007acc;
+        }
+        
+        button {
+            background: #007acc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background: #005a9e;
+        }
+        
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .dynamic-content {
+            border: 2px dashed #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            min-height: 50px;
+        }
+        
+        input[type="text"] {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        
+        .color-box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        .task-item {
+            padding: 8px;
+            margin: 5px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>DOM Manipulation Demo</h1>
+    <p>This page demonstrates various DOM operations. Open your browser's Developer Tools (F12) to see the console messages!</p>
+
+    <!-- Demo 1: Text Content Manipulation -->
+    <div class="demo-section">
+        <h2>1. Text Content Manipulation</h2>
+        <p id="demo-text">This is the original text.</p>
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="resetText()">Reset Text</button>
+    </div>
+
+    <!-- Demo 2: Style Manipulation -->
+    <div class="demo-section">
+        <h2>2. Style Manipulation</h2>
+        <div class="color-box" id="color-box"></div>
+        <button onclick="changeColor()">Change Color</button>
+        <button onclick="changeSize()">Change Size</button>
+        <button onclick="resetBox()">Reset</button>
+    </div>
+
+    <!-- Demo 3: Element Creation and Removal -->
+    <div class="demo-section">
+        <h2>3. Creating and Removing Elements</h2>
+        <div class="dynamic-content" id="dynamic-container">
+            <p>Elements will appear here...</p>
+        </div>
+        <button onclick="createElement()">Add Element</button>
+        <button onclick="removeElement()">Remove Last Element</button>
+        <button onclick="clearAll()">Clear All</button>
+    </div>
+
+    <!-- Demo 4: Attribute Manipulation -->
+    <div class="demo-section">
+        <h2>4. Attribute Manipulation</h2>
+        <img id="demo-image" src="https://via.placeholder.com/200x100/3498db/ffffff?text=Original" alt="Demo Image" style="max-width: 100%;">
+        <br>
+        <button onclick="changeImage()">Change Image</button>
+        <button onclick="addBorder()">Add Border</button>
+        <button onclick="removeBorder()">Remove Border</button>
+    </div>
+
+    <!-- Demo 5: Class Manipulation -->
+    <div class="demo-section">
+        <h2>5. Class Manipulation</h2>
+        <p id="highlight-text">This text can be highlighted.</p>
+        <button onclick="toggleHighlight()">Toggle Highlight</button>
+        <button onclick="addClass()">Add Class</button>
+        <button onclick="removeClass()">Remove Class</button>
+    </div>
+
+    <!-- Demo 6: Form Interaction -->
+    <div class="demo-section">
+        <h2>6. Form Interaction</h2>
+        <input type="text" id="user-input" placeholder="Type something here...">
+        <button onclick="showInput()">Show Input Value</button>
+        <button onclick="clearInput()">Clear Input</button>
+        <p id="input-display">Input will appear here...</p>
+    </div>
+
+    <!-- Demo 7: Show/Hide Elements -->
+    <div class="demo-section">
+        <h2>7. Show/Hide Elements</h2>
+        <div id="toggle-content">
+            <p>This content can be hidden and shown.</p>
+            <p>It demonstrates DOM visibility manipulation.</p>
+        </div>
+        <button onclick="toggleVisibility()">Toggle Visibility</button>
+    </div>
+
+    <!-- Demo 8: Simple To-Do List -->
+    <div class="demo-section">
+        <h2>8. Interactive To-Do List</h2>
+        <input type="text" id="todo-input" placeholder="Enter a task...">
+        <button onclick="addTask()">Add Task</button>
+        <div id="todo-list"></div>
+    </div>
+
+    <!-- DOM Tree Viewer -->
+    <div class="demo-section">
+        <h2>9. DOM Tree Information</h2>
+        <button onclick="showDOMInfo()">Show DOM Info</button>
+        <div id="dom-info"></div>
+    </div>
+
+    <script src="dom-demo.js"></script>
+</body>
+</html>

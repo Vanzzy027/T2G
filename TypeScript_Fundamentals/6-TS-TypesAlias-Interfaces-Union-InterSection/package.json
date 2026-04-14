@@ -1,0 +1,26 @@
+{
+    "name": "6-ts-types-alias-interfaces-union-intersection",
+    "version": "1.0.0",
+    "description": "TypeScript Types, Aliases, Interfaces, Union and Intersection Demo",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch ./src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js"
+    },
+    "keywords": [
+        "typescript",
+        "types",
+        "interfaces",
+        "union",
+        "intersection"
+    ],
+    "author": "Denis",
+    "license": "MIT",
+    "packageManager": "pnpm@10.9.0",
+    "dependencies": {
+        "tsx": "^4.20.6",
+        "typescript": "^5.9.2"
+    }
+}

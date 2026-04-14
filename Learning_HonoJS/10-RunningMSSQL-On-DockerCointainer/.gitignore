@@ -1,0 +1,28 @@
+# Docker and Environment Files
+.env
+*.log
+.DS_Store
+Thumbs.db
+
+# SQL Server Data Files
+*.mdf
+*.ldf
+*.ndf
+
+# Backup Files
+*.bak
+*.trn
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Docker
+.dockerignore

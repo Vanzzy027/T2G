@@ -1,0 +1,91 @@
+# Hono.js API Routing Demo - HTTP Tests
+
+# Base URL
+@baseUrl = http://localhost:3000
+
+### Root endpoint
+GET {{baseUrl}}/
+
+//Metrics endpoint
+###
+GET {{baseUrl}}/metrics
+
+//API DOCUMENTATION ENDPOINT
+###
+GET {{baseUrl}}/api
+
+###
+# USER ENDPOINTS
+
+### Get all users
+GET {{baseUrl}}/api/users
+
+
+### Get user by ID
+GET {{baseUrl}}/api/users/4
+
+### Create a new user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "first_name": "New1",
+  "last_name": "User",
+  "email": "new@example.com",
+  "phone_number": "0712345678"
+}
+
+### Update user
+PUT {{baseUrl}}/api/users/14
+Content-Type: application/json
+
+{
+  "first_name": "New1 updated",
+  "last_name": "User Updated",
+  "email": "updated@example.com",
+  "phone_number": "0723356478"
+}
+
+### Delete user
+DELETE {{baseUrl}}/api/users/14
+
+
+
+
+# ======TODO TESTING ENDPOINTS=====
+
+# ====== Get all todos
+###
+GET {{baseUrl}}/api/todos
+
+# ======= Get todo by ID
+###
+GET {{baseUrl}}/api/todos/11
+
+# ===== Create a new todo
+###
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "todo_name": "New Todo 22",
+  "description": "This is a new todo",
+  "due_date": "2024-12-31",
+  "user_id": 4
+}
+
+#==== Update todo
+###
+PUT {{baseUrl}}/api/todos/11
+Content-Type: application/json
+
+{
+  "todo_name": "New Todo 111133",
+  "description": "This is a new todo 111133",
+  "due_date": "2025-12-31",
+  "user_id": 4
+}
+
+# ======= Delete todo
+###
+DELETE {{baseUrl}}/api/todos/12

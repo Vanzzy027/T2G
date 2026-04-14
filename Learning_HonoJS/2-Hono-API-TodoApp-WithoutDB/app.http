@@ -1,0 +1,83 @@
+// HTTP requests for the Todo API
+// Base URL: http://localhost:3000
+// Endpoints:
+//GET /api/todos - Get all Todos
+//GET /api/todos/:id - Get a specific Todo by ID
+//POST /api/todos - Create a new Todo
+//PUT /api/todos/:id - Update a specific Todo
+//DELETE /api/todos/:id - Delete a specific Todo
+
+//Default route
+###
+GET http://localhost:3000/
+
+//Get all Todos
+###
+GET http://localhost:3000/api/todos
+
+//Get a specific Todo by ID
+###
+GET http://localhost:3000/api/todos/45
+
+//Create a new Todo
+###
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "title": "New Todo",
+  "completed": false
+}
+
+//Update a specific Todo
+###
+PUT http://localhost:3000/api/todos/1
+Content-Type: application/json
+
+{
+  "title": "Updated Todo",
+  "completed": true
+}
+
+//Delete a specific Todo
+###
+DELETE http://localhost:3000/api/todos/3  
+
+// HTTP requests for the User API
+// Base URL: http://localhost:3000
+// Endpoints:
+//GET /api/users - Get all Users
+//GET /api/users/:id - Get a specific User by ID
+//POST /api/users - Create a new User
+//PUT /api/users/:id - Update a specific User
+//DELETE /api/users/:id - Delete a specific User
+//Get all Users
+###
+GET http://localhost:3000/api/users
+
+//Get a specific User by ID
+###
+GET http://localhost:3000/api/users/1
+
+//Create a new User
+###
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "first_name": "Alice",
+  "last_name": "Johnson",
+  "email": "alice@mail.com"
+}
+
+//Update a specific User
+###
+PUT http://localhost:3000/api/users/2   
+Content-Type: application/json
+
+{
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "email": "jane@mail.com"
+}
+

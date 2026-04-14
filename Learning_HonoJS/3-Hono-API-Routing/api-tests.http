@@ -1,0 +1,68 @@
+# Hono.js API Routing Demo - HTTP Tests
+
+# Base URL
+@baseUrl = http://localhost:3000
+
+### Root endpoint
+GET {{baseUrl}}/
+
+```
+###
+# USER ENDPOINTS
+
+### Get all users
+GET {{baseUrl}}/api/users
+
+
+### Get user by ID
+GET {{baseUrl}}/api/users/1
+
+### Create a new user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com"
+}
+
+### Update user
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "John Doe Updated",
+  "email": "john.doe.updated@example.com"
+}
+
+### Delete user
+DELETE {{baseUrl}}/api/users/2
+
+# Todo testing Endpoints
+
+### Get all todos
+GET {{baseUrl}}/api/todos
+
+### Get todo by ID
+GET {{baseUrl}}/api/todos/1
+
+### Create a new todo
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "New Todo",
+  "completed": false
+}
+
+### Update todo
+PUT {{baseUrl}}/api/todos/1
+Content-Type: application/json
+
+{
+  "title": "Updated Todo",
+  "completed": true
+}
+
+### Delete todo
+DELETE {{baseUrl}}/api/todos/2

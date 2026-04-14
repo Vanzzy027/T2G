@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox Playground</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .flex-container {
+      display: flex;
+        flex-direction: row;          /* Try: column, row-reverse, column-reverse */
+      flex-wrap: wrap;
+      justify-content: space-around;  /* Try: center, space-between, space-evenly */
+      align-items: center;            /* Try: flex-start, flex-end, stretch */
+      background-color: #e0f7fa;
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 300px;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      background-color: #00acc1;
+      color: white;
+      font-size: 1.5em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      background-color: #00838f;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧱 Flexbox Playground</h1>
+
+  <div class="flex-container">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
+    <div class="box">6</div>
+  </div>
+
+</body>
+</html>

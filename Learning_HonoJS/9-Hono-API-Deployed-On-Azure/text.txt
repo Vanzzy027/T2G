@@ -1,0 +1,8 @@
+
+
+
+//enabling tcp protocol
+SQLServerManager16.msc 
+
+
+//force restarting your MSSQL

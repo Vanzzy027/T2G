@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  mssql:
+    build: .
+    container_name: mssql-server
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
+      - MSSQL_PID=Express
+      - MSSQL_TCP_PORT=1433
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+      - ./init-db.sql:/usr/src/app/init-db.sql
+    networks:
+      - mssql-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P ${MSSQL_SA_PASSWORD} -Q 'SELECT 1'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Optional: Add a web-based SQL Server management tool
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - mssql-network
+    depends_on:
+      - mssql
+    restart: unless-stopped
+
+volumes:
+  mssql-data:
+    driver: local
+
+networks:
+  mssql-network:
+    driver: bridge

@@ -1,0 +1,22 @@
+services:
+  - type: pserv
+    name: mssql-server
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    region: oregon
+    branch: main
+    envVars:
+      - key: ACCEPT_EULA
+        value: Y
+      - key: MSSQL_PID
+        value: Express
+      - key: MSSQL_TCP_PORT
+        value: 1433
+      - key: MSSQL_SA_PASSWORD
+        generateValue: true
+    disk:
+      name: mssql-data
+      mountPath: /var/opt/mssql
+      sizeGB: 10

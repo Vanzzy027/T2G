@@ -1,0 +1,22 @@
+{
+    "name": "typescript-dom-demo",
+    "version": "1.0.0",
+    "description": "Basic DOM manipulation demo using TypeScript",
+    "main": "dist/index.js",
+    "scripts": {
+        "dev": "tsc --watch",
+        "build": "tsc"
+    },
+    "keywords": [
+        "typescript",
+        "dom",
+        "demo",
+        "web"
+    ],
+    "author": "Denis",
+    "license": "MIT",
+    "devDependencies": {
+        "tsx": "^4.20.6",
+        "typescript": "^5.0.0"
+    }
+}

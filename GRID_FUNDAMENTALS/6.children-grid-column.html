@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Column & Row Example</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 1rem;
+      background-color: aquamarine;
+      padding: 20px;
+      border: 2px solid #0e6655;
+    }
+
+    .container>div {
+      background-color: #f1f1f1;
+      border: 1px solid #ccc;
+      font-size: 24px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Showcase grid placement */
+    .item1 {
+      grid-column: 1 / span 2; /* spans across 2 columns */
+    }
+
+    .item2 {
+      grid-row: 2 / span 2; /* spans across 2 rows */
+    }
+
+    .item3 {
+      grid-column: 2 / span 2;
+      grid-row: 2 / span 2; /* spans both rows & columns */
+      background-color: lightcoral;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Grid Column & Row Placement</h1>
+
+  <div class="container">
+    <div class="item1">1 (col span 2)</div>
+    <div class="item2">2 (row span 2)</div>
+    <div class="item3">3 (row + col span)</div>
+    <div class="item4">4</div>
+    <div class="item5">5</div>
+    <div class="item6">6</div>
+    <div class="item7">7</div>
+    <div class="item8">8</div>
+    <div class="item9">9</div>
+  </div>
+</body>
+
+</html>

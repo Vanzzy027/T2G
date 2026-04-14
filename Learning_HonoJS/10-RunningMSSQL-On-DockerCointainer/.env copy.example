@@ -1,0 +1,20 @@
+# Environment Variables for MSSQL Docker Container
+# Copy this file to .env and fill in the values
+
+# SQL Server SA Password (minimum 8 characters, must include uppercase, lowercase, number, and special character)
+MSSQL_SA_PASSWORD=YourStrongPassword123!
+
+# Optional: Custom database name (defaults to SampleDB)
+DATABASE_NAME=SampleDB
+
+# Optional: SQL Server Edition (Express, Developer, Standard, Enterprise)
+MSSQL_PID=Express
+
+# Optional: SQL Server Port (default: 1433)
+MSSQL_TCP_PORT=1433
+
+# Optional: Enable SQL Server Agent (0 = disabled, 1 = enabled)
+MSSQL_AGENT_ENABLED=0
+
+# Optional: Memory limit for SQL Server (in MB)
+MSSQL_MEMORY_LIMIT_MB=2048
